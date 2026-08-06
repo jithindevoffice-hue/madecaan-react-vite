@@ -1,14 +1,36 @@
 import { useEffect, useState } from 'react'
 
 const industries = [
-  { title: 'Food Processing', subtitle: 'Industrial ingredient systems', image: '/assets/food-processing.webp' },
-  { title: 'Food Service', subtitle: 'HoReCa & QSR applications', image: '/assets/food-service.webp' },
-  { title: 'Meat, Poultry & Seafood', subtitle: 'Processing and value addition', image: '/assets/meat-seafood.webp' },
-  { title: 'Sauces & Culinary', subtitle: 'Condiments, gravies and cooking systems', image: '/assets/sauces.webp' },
-  { title: 'Convenience Foods', subtitle: 'Ready-to-eat and ready-to-cook', image: '/assets/convenience.webp' },
-  { title: 'Health & Nutrition', subtitle: 'Functional food solutions', image: '/assets/health.webp' },
-  { title: 'Noodle, Pasta & Cereal', subtitle: 'Taste, texture and stability', image: '/assets/pasta.webp' },
-  { title: 'Dairy & Beverage', subtitle: 'Smoothness, body and shelf life', image: '/assets/dairy.webp' },
+  {
+    title: 'Snack Seasonings',
+    description: 'From traditional treats to new age snacking, we cater to both classic and trending tastes, enhancing your snacking experience.',
+    image: '/assets/range-snack-seasonings.png',
+  },
+  {
+    title: 'Convenience Range',
+    description: 'Enhance RTC, RTE, and RTD offerings with precise taste infusions that elevate flavour across a wide range of options.',
+    image: '/assets/range-convenience.png',
+  },
+  {
+    title: 'Culinary Seasonings and Solutions',
+    description: 'Crafted for HORECA and QSRs, our chef-standard flavor enhancers unlock unique culinary possibilities.',
+    image: '/assets/range-culinary.png',
+  },
+  {
+    title: 'Signature Ingredients',
+    description: 'Our range of Speciality Ingredients including functional ingredients, support you to craft signature food products, enhancing taste, texture and aroma seamlessly.',
+    image: '/assets/range-signature.png',
+  },
+  {
+    title: 'Ready to Retail Solutions',
+    description: 'Shelf-ready, food safety certified products, fully developed and quality-checked customised for your brand.',
+    image: '/assets/range-retail.png',
+  },
+  {
+    title: "What's Cooking?",
+    description: 'A wide array of flavourful ideas, products, and solutions crafted to bring innovation to life.',
+    image: '/assets/range-whats-cooking.png',
+  },
 ]
 
 const portfolio = [
@@ -103,7 +125,7 @@ function Header() {
     <header className="site-header">
       <div className="container nav-wrap">
         <a className="brand" href="#home" aria-label="Madecaan home">
-          <img src="/assets/madecaan-logo.webp" alt="Madecaan Food Ingredients" />
+          <img src="/assets/madecaan-logo.png" alt="Madecaan Food Ingredients" />
         </a>
         <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
@@ -137,7 +159,7 @@ function Hero() {
             </div>
           </div>
           <div className="hero-visual">
-            <img src="/assets/hero-food.webp" alt="A selection of flavour-rich food applications" />
+            <img src="/assets/hero-food.png" alt="A selection of flavour-rich food applications" />
             <div className="floating-card"><span>Texture</span><span>Smoothness</span><span>Aroma</span><span>Appearance</span></div>
           </div>
         </div>
@@ -163,9 +185,9 @@ function About() {
           </ul>
         </div>
         <div className="image-stack" aria-label="Madecaan application sectors">
-          <img className="image-main" src="/assets/sauces.webp" alt="Sauces and culinary ingredient applications" />
-          <img className="image-small top" src="/assets/food-processing.webp" alt="Food processing facility" />
-          <img className="image-small bottom" src="/assets/health.webp" alt="Health and nutrition ingredients" />
+          <img className="image-main" src="/assets/about-culinary.png" alt="Culinary sauces and ingredient solutions" />
+          <img className="image-small top" src="/assets/about-lab.png" alt="Food science R&D formulation laboratory" />
+          <img className="image-small bottom" src="/assets/about-natural.png" alt="Natural health and nutrition ingredients" />
           <div className="experience-card"><strong>Global</strong><span>Food &amp; beverage application support</span></div>
         </div>
       </div>
@@ -177,19 +199,19 @@ function Industries() {
   return (
     <section id="industries" className="section section-tint">
       <div className="container">
-        <div className="section-heading row-heading">
-          <div>
-            <p className="eyebrow">Industries we serve</p>
-            <h2>Solutions shaped around your <span>market.</span></h2>
-          </div>
-          <p>Technical systems tailored to the unique requirements of food and beverage sectors worldwide.</p>
+        <div className="section-heading center-heading">
+          <p className="eyebrow">Industries we serve</p>
+          <h2>Explore <span>Our Extensive Range</span> of<br />Food Ingredients and Taste Solutions</h2>
         </div>
-        <div className="industry-grid">
-          {industries.map((industry, index) => (
-            <article className="industry-card" key={industry.title}>
-              <div className="industry-image"><img src={industry.image} alt="" /></div>
-              <div className="industry-content"><span>{String(index + 1).padStart(2, '0')}</span><h3>{industry.title}</h3><p>{industry.subtitle}</p></div>
-              <a href="#contact" aria-label={`Enquire about ${industry.title}`}><Icon name="arrow" /></a>
+        <div className="range-grid">
+          {industries.map((item) => (
+            <article className="range-card" key={item.title}>
+              <img className="range-card-bg" src={item.image} alt={item.title} />
+              <div className="range-card-overlay">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <a href="#contact" className="range-card-btn">Know More</a>
+              </div>
             </article>
           ))}
         </div>
@@ -211,7 +233,7 @@ function Products() {
         </div>
         <div className="portfolio-layout">
           <div className="portfolio-feature">
-            <img src="/assets/portfolio-food.webp" alt="Food applications enhanced by Madecaan ingredient systems" />
+            <img src="/assets/portfolio-food.png" alt="Food applications enhanced by Madecaan ingredient systems" />
             <div className="portfolio-overlay">
               <span>Application-led development</span>
               <h3>From bench formulation to commercial scale.</h3>
@@ -305,7 +327,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
-        <div className="footer-brand"><img src="/assets/madecaan-logo.webp" alt="Madecaan"/><p>Innovative ingredient solutions for the global food and beverage industry.</p></div>
+        <div className="footer-brand"><img src="/assets/madecaan-logo-dark.png" alt="Madecaan"/><p>Innovative ingredient solutions for the global food and beverage industry.</p></div>
         <div><h4>Solutions</h4><a href="#products">Seasoning systems</a><a href="#products">Marinade systems</a><a href="#products">Coating solutions</a><a href="#products">Preservation systems</a></div>
         <div><h4>Company</h4><a href="#about">About us</a><a href="#industries">Industries</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></div>
         <div><h4>Contact</h4><a href="mailto:sales@madecaan.com">sales@madecaan.com</a><a href="tel:+918891486444">+91 8891 486 444</a><p>Arookutty, Cherthala, Alleppey, Pin: 688535, Kerala, India</p></div>
