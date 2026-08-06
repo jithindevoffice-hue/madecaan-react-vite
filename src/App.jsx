@@ -109,18 +109,24 @@ function Icon({ name }) {
     mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>,
     phone: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.63a2 2 0 0 1-.45 2.11L8.05 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.32 1.73.54 2.63.66A2 2 0 0 1 22 16.92Z"/>,
     pin: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+    chevron: <path d="m6 9 6 6 6-6"/>,
   }
   return <svg {...common}>{paths[name]}</svg>
 }
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [activeDropdown, setActiveDropdown] = useState(null)
+
   useEffect(() => {
-    const close = () => setOpen(false)
+    const close = () => {
+      setOpen(false)
+      setActiveDropdown(null)
+    }
     window.addEventListener('resize', close)
     return () => window.removeEventListener('resize', close)
   }, [])
-  const links = [['Home', '#home'], ['About', '#about'], ['Industries', '#industries'], ['Products', '#products'], ['Capabilities', '#capabilities']]
+
   return (
     <header className="site-header">
       <div className="container nav-wrap">
@@ -128,7 +134,88 @@ function Header() {
           <img src="/assets/madecaan-logo.png" alt="Madecaan Food Ingredients" />
         </a>
         <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+          <a href="#home" onClick={() => setOpen(false)}>Home</a>
+          <a href="#about" onClick={() => setOpen(false)}>About</a>
+          
+          <div 
+            className={`nav-item-dropdown ${activeDropdown === 'industries' ? 'open' : ''}`}
+            onMouseEnter={() => setActiveDropdown('industries')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <a 
+              href="#industries" 
+              className="dropdown-trigger" 
+              onClick={(e) => {
+                if (window.innerWidth <= 820) {
+                  e.preventDefault()
+                  setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')
+                } else {
+                  setOpen(false)
+                }
+              }}
+            >
+              Industries <span className="chevron-icon"><Icon name="chevron" /></span>
+            </a>
+            
+            <div className="nav-dropdown-menu">
+              <div className="dropdown-list">
+                {industries.map((ind) => (
+                  <a 
+                    key={ind.title} 
+                    href="#industries" 
+                    className="dropdown-item" 
+                    onClick={() => { 
+                      setActiveDropdown(null)
+                      setOpen(false) 
+                    }}
+                  >
+                    <span>{ind.title}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div 
+            className={`nav-item-dropdown ${activeDropdown === 'products' ? 'open' : ''}`}
+            onMouseEnter={() => setActiveDropdown('products')}
+            onMouseLeave={() => setActiveDropdown(null)}
+          >
+            <a 
+              href="#products" 
+              className="dropdown-trigger" 
+              onClick={(e) => {
+                if (window.innerWidth <= 820) {
+                  e.preventDefault()
+                  setActiveDropdown(activeDropdown === 'products' ? null : 'products')
+                } else {
+                  setOpen(false)
+                }
+              }}
+            >
+              Products <span className="chevron-icon"><Icon name="chevron" /></span>
+            </a>
+            
+            <div className="nav-dropdown-menu">
+              <div className="dropdown-list">
+                {portfolio.map((item) => (
+                  <a 
+                    key={item.title} 
+                    href="#products" 
+                    className="dropdown-item" 
+                    onClick={() => { 
+                      setActiveDropdown(null)
+                      setOpen(false) 
+                    }}
+                  >
+                    <span>{item.title}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <a href="#capabilities" onClick={() => setOpen(false)}>Capabilities</a>
           <a className="button button-small" href="#contact" onClick={() => setOpen(false)}>Contact us</a>
         </nav>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>
