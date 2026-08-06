@@ -110,6 +110,7 @@ function Icon({ name }) {
     phone: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.63a2 2 0 0 1-.45 2.11L8.05 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.32 1.73.54 2.63.66A2 2 0 0 1 22 16.92Z"/>,
     pin: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
     chevron: <path d="m6 9 6 6 6-6"/>,
+    home: <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>,
   }
   return <svg {...common}>{paths[name]}</svg>
 }
@@ -134,7 +135,9 @@ function Header() {
           <img src="/assets/madecaan-logo.png" alt="Madecaan Food Ingredients" />
         </a>
         <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#home" onClick={() => setOpen(false)}>Home</a>
+          <a href="#home" className="nav-icon-link" aria-label="Home" onClick={() => setOpen(false)}>
+            <Icon name="home" />
+          </a>
           <a href="#about" onClick={() => setOpen(false)}>About</a>
           
           <div 
@@ -154,7 +157,7 @@ function Header() {
                 }
               }}
             >
-              Industries <span className="chevron-icon"><Icon name="chevron" /></span>
+              Industries We Serve <span className="chevron-icon"><Icon name="chevron" /></span>
             </a>
             
             <div className="nav-dropdown-menu">
@@ -193,7 +196,7 @@ function Header() {
                 }
               }}
             >
-              Products <span className="chevron-icon"><Icon name="chevron" /></span>
+              Product Portfolio <span className="chevron-icon"><Icon name="chevron" /></span>
             </a>
             
             <div className="nav-dropdown-menu">
@@ -416,7 +419,7 @@ function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand"><img src="/assets/madecaan-logo-dark.png" alt="Madecaan"/><p>Innovative ingredient solutions for the global food and beverage industry.</p></div>
         <div><h4>Solutions</h4><a href="#products">Seasoning systems</a><a href="#products">Marinade systems</a><a href="#products">Coating solutions</a><a href="#products">Preservation systems</a></div>
-        <div><h4>Company</h4><a href="#about">About us</a><a href="#industries">Industries</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></div>
+        <div><h4>Company</h4><a href="#about">About us</a><a href="#industries">Industries We Serve</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></div>
         <div><h4>Contact</h4><a href="mailto:sales@madecaan.com">sales@madecaan.com</a><a href="tel:+918891486444">+91 8891 486 444</a><p>Arookutty, Cherthala, Alleppey, Pin: 688535, Kerala, India</p></div>
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} Madecaan Food Ingredients Pvt Ltd.</span><span>Creating Great Taste · Enhancing Quality · Delivering Innovation</span></div>
