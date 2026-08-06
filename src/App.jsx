@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CapabilitiesPage from './CapabilitiesPage'
 
 const industries = [
   {
@@ -115,7 +116,7 @@ function Icon({ name }) {
   return <svg {...common}>{paths[name]}</svg>
 }
 
-function Header() {
+function Header({ currentRoute, onNavigate }) {
   const [open, setOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState(null)
 
@@ -128,17 +129,25 @@ function Header() {
     return () => window.removeEventListener('resize', close)
   }, [])
 
+  const handleNavClick = (routeType, hash) => (e) => {
+    setOpen(false)
+    if (onNavigate) {
+      e.preventDefault()
+      onNavigate(routeType, hash)
+    }
+  }
+
   return (
     <header className="site-header">
       <div className="container nav-wrap">
-        <a className="brand" href="#home" aria-label="Madecaan home">
+        <a className="brand" href="#home" onClick={handleNavClick('home', '#home')} aria-label="Madecaan home">
           <img src="/assets/madecaan-logo.png" alt="Madecaan Food Ingredients" />
         </a>
         <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#home" className="nav-icon-link" aria-label="Home" onClick={() => setOpen(false)}>
+          <a href="#home" className="nav-icon-link" aria-label="Home" onClick={handleNavClick('home', '#home')}>
             <Icon name="home" />
           </a>
-          <a href="#about" onClick={() => setOpen(false)}>About</a>
+          <a href="#about" onClick={handleNavClick('home', '#about')}>About</a>
           
           <div 
             className={`nav-item-dropdown ${activeDropdown === 'industries' ? 'open' : ''}`}
@@ -153,7 +162,7 @@ function Header() {
                   e.preventDefault()
                   setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')
                 } else {
-                  setOpen(false)
+                  handleNavClick('home', '#industries')(e)
                 }
               }}
             >
@@ -167,9 +176,9 @@ function Header() {
                     key={ind.title} 
                     href="#industries" 
                     className="dropdown-item" 
-                    onClick={() => { 
+                    onClick={(e) => { 
                       setActiveDropdown(null)
-                      setOpen(false) 
+                      handleNavClick('home', '#industries')(e)
                     }}
                   >
                     <span>{ind.title}</span>
@@ -192,7 +201,7 @@ function Header() {
                   e.preventDefault()
                   setActiveDropdown(activeDropdown === 'products' ? null : 'products')
                 } else {
-                  setOpen(false)
+                  handleNavClick('home', '#products')(e)
                 }
               }}
             >
@@ -206,9 +215,9 @@ function Header() {
                     key={item.title} 
                     href="#products" 
                     className="dropdown-item" 
-                    onClick={() => { 
+                    onClick={(e) => { 
                       setActiveDropdown(null)
-                      setOpen(false) 
+                      handleNavClick('home', '#products')(e)
                     }}
                   >
                     <span>{item.title}</span>
@@ -218,8 +227,14 @@ function Header() {
             </div>
           </div>
 
-          <a href="#capabilities" onClick={() => setOpen(false)}>Capabilities</a>
-          <a className="button button-small" href="#contact" onClick={() => setOpen(false)}>Contact us</a>
+          <a 
+            href="#/capabilities" 
+            className={currentRoute === 'capabilities' ? 'active-nav-link' : ''} 
+            onClick={handleNavClick('capabilities', '#/capabilities')}
+          >
+            Capabilities
+          </a>
+          <a className="button button-small" href="#contact" onClick={handleNavClick('home', '#contact')}>Contact us</a>
         </nav>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>
           <Icon name={open ? 'close' : 'menu'} />
@@ -348,7 +363,7 @@ function Products() {
   )
 }
 
-function Capabilities() {
+function Capabilities({ onExploreMore }) {
   return (
     <section id="capabilities" className="section section-white">
       <div className="container capabilities-layout">
@@ -356,7 +371,9 @@ function Capabilities() {
           <p className="eyebrow">Core capabilities &amp; services</p>
           <h2>Built to move products from <span>idea to market.</span></h2>
           <p>Madecaan combines technical expertise, innovative product development and reliable manufacturing to help customers launch with confidence.</p>
-          <a className="button" href="#contact">Start a discussion <Icon name="arrow" /></a>
+          <a className="button" href="#/capabilities" onClick={(e) => { e.preventDefault(); if (onExploreMore) onExploreMore(); }}>
+            Explore Detailed Capabilities <Icon name="arrow" />
+          </a>
         </div>
         <div className="capability-list">
           {capabilities.map(([title, text], index) => (
@@ -413,13 +430,20 @@ function Contact() {
   )
 }
 
-function Footer() {
+function Footer({ onNavigate }) {
+  const handleNavClick = (routeType, hash) => (e) => {
+    if (onNavigate) {
+      e.preventDefault()
+      onNavigate(routeType, hash)
+    }
+  }
+
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-brand"><img src="/assets/madecaan-logo-dark.png" alt="Madecaan"/><p>Innovative ingredient solutions for the global food and beverage industry.</p></div>
-        <div><h4>Solutions</h4><a href="#products">Seasoning systems</a><a href="#products">Marinade systems</a><a href="#products">Coating solutions</a><a href="#products">Preservation systems</a></div>
-        <div><h4>Company</h4><a href="#about">About us</a><a href="#industries">Industries We Serve</a><a href="#capabilities">Capabilities</a><a href="#contact">Contact</a></div>
+        <div><h4>Solutions</h4><a href="#products" onClick={handleNavClick('home', '#products')}>Seasoning systems</a><a href="#products" onClick={handleNavClick('home', '#products')}>Marinade systems</a><a href="#products" onClick={handleNavClick('home', '#products')}>Coating solutions</a><a href="#products" onClick={handleNavClick('home', '#products')}>Preservation systems</a></div>
+        <div><h4>Company</h4><a href="#about" onClick={handleNavClick('home', '#about')}>About us</a><a href="#industries" onClick={handleNavClick('home', '#industries')}>Industries We Serve</a><a href="#/capabilities" onClick={handleNavClick('capabilities', '#/capabilities')}>Capabilities</a><a href="#contact" onClick={handleNavClick('home', '#contact')}>Contact</a></div>
         <div><h4>Contact</h4><a href="mailto:sales@madecaan.com">sales@madecaan.com</a><a href="tel:+918891486444">+91 8891 486 444</a><p>Arookutty, Cherthala, Alleppey, Pin: 688535, Kerala, India</p></div>
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} Madecaan Food Ingredients Pvt Ltd.</span><span>Creating Great Taste · Enhancing Quality · Delivering Innovation</span></div>
@@ -428,5 +452,67 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Header/><main><Hero/><About/><Industries/><Products/><Capabilities/><Commitment/><Contact/></main><Footer/></>
+  const [route, setRoute] = useState(() => {
+    const hash = window.location.hash
+    return hash === '#/capabilities' || hash === '#capabilities-page' ? 'capabilities' : 'home'
+  })
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash
+      if (hash === '#/capabilities' || hash === '#capabilities-page') {
+        setRoute('capabilities')
+      } else {
+        setRoute('home')
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  const navigateTo = (path, hashTarget) => {
+    if (path === 'capabilities') {
+      window.location.hash = '#/capabilities'
+      setRoute('capabilities')
+      window.scrollTo(0, 0)
+    } else {
+      if (route === 'capabilities') {
+        setRoute('home')
+        window.location.hash = hashTarget || '#home'
+        setTimeout(() => {
+          if (hashTarget) {
+            const el = document.querySelector(hashTarget)
+            if (el) el.scrollIntoView({ behavior: 'smooth' })
+          }
+        }, 50)
+      } else if (hashTarget) {
+        window.location.hash = hashTarget
+        const el = document.querySelector(hashTarget)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }
+    }
+  }
+
+  return (
+    <>
+      <Header currentRoute={route} onNavigate={navigateTo} />
+      <main>
+        {route === 'capabilities' ? (
+          <CapabilitiesPage />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Industries />
+            <Products />
+            <Capabilities onExploreMore={() => navigateTo('capabilities')} />
+            <Commitment />
+            <Contact />
+          </>
+        )}
+      </main>
+      <Footer onNavigate={navigateTo} />
+    </>
+  )
 }

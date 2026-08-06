@@ -273,3 +273,138 @@ p { color: var(--muted); }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; }
 }
+
+/* ==========================================================================
+   Capabilities Dedicated Page Styles
+   ========================================================================== */
+.capabilities-page { padding-top: 10px; }
+
+.cap-hero-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  background: linear-gradient(135deg, #fbf9f4 0%, #f4eee2 100%);
+  border: 1px solid rgba(226, 218, 204, 0.9);
+  border-radius: 30px;
+  padding: 50px;
+  box-shadow: var(--shadow);
+}
+
+.cap-hero-copy h1 { font-size: 3.4rem; margin: 12px 0 16px; line-height: 1.1; }
+.cap-hero-copy p { font-size: 1.05rem; color: var(--muted); line-height: 1.65; margin-bottom: 28px; }
+
+.cap-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #e7ded0;
+}
+
+.cap-stat { display: flex; flex-direction: column; }
+.cap-stat strong { font-size: 1.65rem; font-weight: 800; color: var(--orange-dark); line-height: 1.1; }
+.cap-stat span { font-size: 0.76rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+.cap-hero-visual { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,0.12); }
+.cap-hero-img-main { width: 100%; height: 380px; object-fit: cover; display: block; border-radius: 24px; transition: transform 0.4s ease; }
+.cap-hero-visual:hover .cap-hero-img-main { transform: scale(1.03); }
+
+.cap-visual-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.cap-visual-badge svg { color: var(--orange-dark); flex-shrink: 0; width: 26px; height: 26px; }
+.cap-visual-badge strong { font-size: 0.92rem; color: #1d221d; display: block; }
+.cap-visual-badge small { font-size: 0.76rem; color: var(--muted); }
+
+.cap-pillars-list { display: flex; flex-direction: column; gap: 45px; margin-top: 40px; }
+
+.cap-pillar-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #eae5db;
+  border-radius: 26px;
+  padding: 36px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cap-pillar-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.cap-pillar-card.reverse { grid-template-columns: 1.15fr 1fr; }
+.cap-pillar-card.reverse .cap-pillar-image-wrap { order: 2; }
+
+.cap-pillar-image-wrap { position: relative; border-radius: 20px; overflow: hidden; height: 100%; min-height: 360px; }
+.cap-pillar-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px; transition: transform 0.4s ease; }
+.cap-pillar-card:hover .cap-pillar-image-wrap img { transform: scale(1.04); }
+
+.cap-pillar-num { position: absolute; top: 16px; left: 16px; font-size: 1.6rem; font-weight: 800; color: #ffffff; background: rgba(26, 36, 26, 0.75); backdrop-filter: blur(10px); padding: 4px 14px; border-radius: 12px; }
+.cap-pillar-tag { position: absolute; bottom: 16px; left: 16px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 999px; }
+
+.cap-pillar-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.cap-icon-box { width: 48px; height: 48px; border-radius: 14px; background: #fff5e0; color: var(--orange-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cap-pillar-header h2 { font-size: 1.85rem; color: #1a241a; margin-bottom: 4px; line-height: 1.25; }
+.cap-subtitle { font-size: 0.9rem; font-weight: 600; color: var(--orange-dark); margin: 0; }
+.cap-description { font-size: 0.98rem; color: var(--muted); line-height: 1.65; margin-bottom: 22px; }
+
+.cap-features-grid { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #f2ece1; padding-top: 18px; }
+.cap-feature-item { display: flex; align-items: flex-start; gap: 12px; }
+.cap-check-icon { width: 22px; height: 22px; border-radius: 50%; background: #e8f5e9; color: #2e7d32; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cap-check-icon svg { width: 13px; height: 13px; stroke-width: 2.5; }
+.cap-feature-item strong { display: block; font-size: 0.92rem; color: #1a241a; line-height: 1.3; }
+.cap-feature-item p { font-size: 0.82rem; color: var(--muted); margin: 2px 0 0; line-height: 1.45; }
+
+/* Workflow Process */
+.cap-workflow-section { background: linear-gradient(180deg, #faf7f2 0%, #f4efe6 100%); border-top: 1px solid #eae4d8; border-bottom: 1px solid #eae4d8; }
+.workflow-steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 40px; }
+.workflow-step-card { background: #ffffff; border: 1px solid #eae4d8; border-radius: 20px; padding: 26px 20px; position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.workflow-step-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,0.07); }
+.step-badge { display: inline-block; font-size: 0.85rem; font-weight: 800; color: var(--orange-dark); background: #fff5e0; padding: 4px 10px; border-radius: 8px; margin-bottom: 14px; }
+.workflow-step-card h3 { font-size: 1.05rem; color: #1a241a; margin-bottom: 8px; line-height: 1.3; }
+.workflow-step-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin: 0; }
+
+/* Capabilities CTA */
+.cap-cta-section { padding-bottom: 80px; }
+.cap-cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: linear-gradient(135deg, #1a2e22 0%, #0d1a12 100%);
+  color: white;
+  border-radius: 28px;
+  padding: 48px 56px;
+  box-shadow: 0 20px 40px rgba(13, 26, 18, 0.25);
+}
+.cap-cta-card h2 { font-size: 2.3rem; color: white; margin: 8px 0 10px; }
+.cap-cta-card h2 span { color: var(--orange); }
+.cap-cta-card p { color: rgba(255,255,255,0.78); font-size: 1.02rem; margin: 0; max-width: 580px; }
+.button-large { min-height: 56px; padding: 0 32px; font-size: 1rem; flex-shrink: 0; }
+
+@media (max-width: 980px) {
+  .cap-hero-card { grid-template-columns: 1fr; padding: 36px 26px; }
+  .cap-hero-copy h1 { font-size: 2.6rem; }
+  .cap-pillar-card, .cap-pillar-card.reverse { grid-template-columns: 1fr; gap: 24px; padding: 26px; }
+  .cap-pillar-card.reverse .cap-pillar-image-wrap { order: 0; }
+  .cap-pillar-image-wrap { min-height: 260px; }
+  .workflow-steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .cap-cta-card { flex-direction: column; text-align: center; padding: 36px 24px; }
+}
+
+@media (max-width: 560px) {
+  .workflow-steps-grid { grid-template-columns: 1fr; }
+  .cap-hero-stats { grid-template-columns: 1fr; }
+}
