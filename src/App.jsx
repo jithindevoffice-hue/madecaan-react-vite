@@ -3,34 +3,54 @@ import CapabilitiesPage from './CapabilitiesPage'
 
 const industries = [
   {
-    title: 'Snack Seasonings',
-    description: 'From traditional treats to new age snacking, we cater to both classic and trending tastes, enhancing your snacking experience.',
-    image: '/assets/range-snack-seasonings.png',
+    title: 'Food Processing Industry',
+    description: 'Customized ingredient formulations, seasonings, and technical solutions for large-scale food processors.',
+    image: '/assets/food-processing.webp',
   },
   {
-    title: 'Convenience Range',
-    description: 'Enhance RTC, RTE, and RTD offerings with precise taste infusions that elevate flavour across a wide range of options.',
-    image: '/assets/range-convenience.png',
+    title: 'Food Service Industry (HoReCa & QSR)',
+    description: 'Chef-standard flavor systems, sauces, and culinary seasonings tailored for hotels, restaurants, caterers, and QSRs.',
+    image: '/assets/food-service.webp',
   },
   {
-    title: 'Culinary Seasonings and Solutions',
-    description: 'Crafted for HORECA and QSRs, our chef-standard flavor enhancers unlock unique culinary possibilities.',
-    image: '/assets/range-culinary.png',
+    title: 'Meat, Poultry & Seafood Processing Industry',
+    description: 'High-performance marinades, yield enhancers, preservation systems, and specialized seasoning blends.',
+    image: '/assets/meat-seafood.webp',
   },
   {
-    title: 'Signature Ingredients',
-    description: 'Our range of Speciality Ingredients including functional ingredients, support you to craft signature food products, enhancing taste, texture and aroma seamlessly.',
-    image: '/assets/range-signature.png',
+    title: 'Sauces, Condiments & Culinary Industry',
+    description: 'Flavorful base seasonings, thickeners, custom emulsifier systems, and premium natural color solutions.',
+    image: '/assets/sauces.webp',
   },
   {
-    title: 'Ready to Retail Solutions',
-    description: 'Shelf-ready, food safety certified products, fully developed and quality-checked customised for your brand.',
-    image: '/assets/range-retail.png',
+    title: 'Convenience Foods Industry (Ready-to-Eat & Ready-to-Cook)',
+    description: 'Shelf-stable taste infusions, seasoning pastes, and functional ingredient systems for RTE & RTC meals.',
+    image: '/assets/convenience.webp',
   },
   {
-    title: "What's Cooking?",
-    description: 'A wide array of flavourful ideas, products, and solutions crafted to bring innovation to life.',
-    image: '/assets/range-whats-cooking.png',
+    title: 'Health, Nutrition & Functional Foods Industry',
+    description: 'Functional ingredient solutions, clean-label preservatives, and nutrient-dense taste systems.',
+    image: '/assets/health.webp',
+  },
+  {
+    title: 'Noodle, Pasta & Cereal Industry',
+    description: 'Specialized tastemakers, seasoning sachets, dough improvers, and authentic regional flavor profiles.',
+    image: '/assets/pasta.webp',
+  },
+  {
+    title: 'Dairy & Beverage Industry',
+    description: 'Stabilizer and emulsifier blends, custom flavors, natural color solutions, and texture enhancers.',
+    image: '/assets/dairy.webp',
+  },
+  {
+    title: 'Private Label & Contract Manufacturing',
+    description: 'End-to-end shelf-ready formulations, customized packaging, and quality-assured contract production.',
+    image: '/assets/private-label.webp',
+  },
+  {
+    title: 'Bakery, Confectionery & Snack Foods Industry',
+    description: 'Innovative snack seasonings, coating systems, shelf-life extenders, and sweet & savory flavor solutions.',
+    image: '/assets/bakery.webp',
   },
 ]
 
@@ -169,8 +189,8 @@ function Header({ currentRoute, onNavigate }) {
               Industries We Serve <span className="chevron-icon"><Icon name="chevron" /></span>
             </a>
             
-            <div className="nav-dropdown-menu">
-              <div className="dropdown-list">
+            <div className="nav-dropdown-menu industries-dropdown">
+              <div className="dropdown-grid-2col">
                 {industries.map((ind) => (
                   <a 
                     key={ind.title} 
@@ -181,7 +201,10 @@ function Header({ currentRoute, onNavigate }) {
                       handleNavClick('home', '#industries')(e)
                     }}
                   >
-                    <span>{ind.title}</span>
+                    <img src={ind.image} alt={ind.title} className="dropdown-item-thumb" />
+                    <div className="dropdown-item-info">
+                      <strong>{ind.title}</strong>
+                    </div>
                   </a>
                 ))}
               </div>
