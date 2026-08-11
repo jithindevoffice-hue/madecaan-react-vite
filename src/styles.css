@@ -140,17 +140,101 @@ p { color: var(--muted); }
 .center-heading h2 { font-size: 2.6rem; line-height: 1.2; font-weight: 500; font-family: 'Playfair Display', serif; }
 .center-heading h2 span { color: var(--orange-dark); font-style: normal; }
 
-.range-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.range-card { position: relative; min-height: 500px; border-radius: 24px; overflow: hidden; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14); transition: transform 0.35s ease, box-shadow 0.35s ease; }
-.range-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22); }
-.range-card-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.range-card:hover .range-card-bg { transform: scale(1.06); }
-.range-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 11, 3, 0.96) 0%, rgba(28, 17, 4, 0.84) 48%, rgba(0, 0, 0, 0.1) 85%); pointer-events: none; }
-.range-card-overlay { position: absolute; inset: 0; z-index: 2; padding: 32px 24px 28px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; color: white; }
-.range-card-overlay h3 { font-size: 1.3rem; font-weight: 700; color: #ffffff; margin: 0 0 12px; line-height: 1.25; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-.range-card-overlay p { font-size: 0.84rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); margin: 0 0 22px; max-width: 320px; font-weight: 400; }
-.range-card-btn { display: inline-block; background: #f2a727; color: #1e1405; padding: 10px 26px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; text-decoration: none; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(242, 167, 39, 0.35); }
-.range-card-btn:hover { background: #ffffff; color: #1e1405; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 255, 255, 0.4); }
+.range-grid { 
+  display: grid; 
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 20px; 
+}
+
+.range-card { 
+  position: relative; 
+  height: 270px; 
+  border-radius: 20px; 
+  overflow: hidden; 
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12); 
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); 
+  text-decoration: none;
+  display: block;
+}
+
+.range-card:hover { 
+  transform: translateY(-7px); 
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.22); 
+}
+
+.range-card-bg { 
+  position: absolute; 
+  inset: 0; 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+.range-card:hover .range-card-bg { 
+  transform: scale(1.08); 
+}
+
+.range-card::after { 
+  content: ''; 
+  position: absolute; 
+  inset: 0; 
+  background: linear-gradient(to top, rgba(16, 12, 5, 0.94) 0%, rgba(20, 15, 6, 0.45) 55%, rgba(0, 0, 0, 0.05) 100%); 
+  pointer-events: none; 
+  transition: background 0.3s ease;
+}
+
+.range-card:hover::after {
+  background: linear-gradient(to top, rgba(16, 12, 5, 0.96) 0%, rgba(20, 15, 6, 0.6) 60%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.range-card-overlay { 
+  position: absolute; 
+  inset: 0; 
+  z-index: 2; 
+  padding: 22px 18px 20px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: flex-end; 
+  align-items: flex-start; 
+  text-align: left; 
+  color: white; 
+}
+
+.range-card-overlay h3 { 
+  font-size: 1.02rem; 
+  font-weight: 700; 
+  color: #ffffff; 
+  margin: 0 0 8px; 
+  line-height: 1.3; 
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4); 
+}
+
+.range-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffc24d;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.range-card-link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.range-card:hover .range-card-link {
+  color: #ffffff;
+}
+
+.range-card:hover .range-card-link svg {
+  transform: translateX(4px);
+}
 
 .section-dark { background: #1d221d; color: white; }
 .section-dark p { color: rgba(255,255,255,.65); }
@@ -216,12 +300,17 @@ p { color: var(--muted); }
 .footer a:hover { color: white; }
 .footer-bottom { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; gap: 20px; color: rgba(255,255,255,.38); font-size: .72rem; }
 
+@media (max-width: 1120px) {
+  .range-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+}
+
 @media (max-width: 1040px) {
   .nav-links { gap: 18px; }
   .hero-card { padding: 55px; grid-template-columns: 1fr; }
   .hero-visual { min-height: 510px; }
   .split-grid, .capabilities-layout, .contact-card, .commitment-content { gap: 55px; }
-  .range-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .range-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .range-card { height: 250px; }
   .portfolio-layout { grid-template-columns: 1fr; }
   .portfolio-feature { position: relative; top: 0; min-height: 500px; }
   .portfolio-feature img { height: 500px; }
@@ -246,8 +335,8 @@ p { color: var(--muted); }
   .floating-card { left: 16px; }
   .split-grid, .row-heading, .capabilities-layout, .contact-card, .commitment-content { grid-template-columns: 1fr; }
   .row-heading { gap: 18px; }
-  .range-grid { grid-template-columns: 1fr; gap: 22px; }
-  .range-card { min-height: 440px; }
+  .range-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .range-card { height: 230px; }
   .capability-intro { position: relative; top: 0; }
   .commitment { padding: 90px 0; }
   .contact-card { padding: 44px; }

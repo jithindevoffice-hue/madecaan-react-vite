@@ -333,14 +333,13 @@ function Industries() {
         </div>
         <div className="range-grid">
           {industries.map((item) => (
-            <article className="range-card" key={item.title}>
+            <a href="#contact" className="range-card" key={item.title}>
               <img className="range-card-bg" src={item.image} alt={item.title} />
               <div className="range-card-overlay">
                 <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <a href="#contact" className="range-card-btn">Know More</a>
+                <span className="range-card-link">Explore <Icon name="arrow" /></span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>
