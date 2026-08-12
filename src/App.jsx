@@ -1,56 +1,67 @@
 import { useEffect, useState } from 'react'
 import CapabilitiesPage from './CapabilitiesPage'
 
+import imgFoodProcessing from './assets/industries/food-processing.webp'
+import imgFoodService from './assets/industries/food-service.webp'
+import imgMeatSeafood from './assets/industries/meat-seafood.webp'
+import imgSauces from './assets/industries/sauces.webp'
+import imgConvenience from './assets/industries/convenience.webp'
+import imgHealth from './assets/industries/health.webp'
+import imgPasta from './assets/industries/pasta.webp'
+import imgDairy from './assets/industries/dairy.webp'
+import imgPrivateLabel from './assets/industries/private-label.webp'
+import imgBakery from './assets/industries/bakery.webp'
+
 const industries = [
   {
     title: 'Food Processing Industry',
     description: 'Customized ingredient formulations, seasonings, and technical solutions for large-scale food processors.',
-    image: '/assets/food-processing.webp',
+    image: imgFoodProcessing,
   },
   {
     title: 'Food Service Industry (HoReCa & QSR)',
     description: 'Chef-standard flavor systems, sauces, and culinary seasonings tailored for hotels, restaurants, caterers, and QSRs.',
-    image: '/assets/food-service.webp',
+    image: imgFoodService,
   },
   {
     title: 'Meat, Poultry & Seafood Processing Industry',
     description: 'High-performance marinades, yield enhancers, preservation systems, and specialized seasoning blends.',
-    image: '/assets/meat-seafood.webp',
+    image: imgMeatSeafood,
   },
   {
     title: 'Sauces, Condiments & Culinary Industry',
     description: 'Flavorful base seasonings, thickeners, custom emulsifier systems, and premium natural color solutions.',
-    image: '/assets/sauces.webp',
+    image: imgSauces,
   },
   {
     title: 'Convenience Foods Industry (Ready-to-Eat & Ready-to-Cook)',
     description: 'Shelf-stable taste infusions, seasoning pastes, and functional ingredient systems for RTE & RTC meals.',
-    image: '/assets/convenience.webp',
+    image: imgConvenience,
   },
   {
     title: 'Health, Nutrition & Functional Foods Industry',
     description: 'Functional ingredient solutions, clean-label preservatives, and nutrient-dense taste systems.',
-    image: '/assets/health.webp',
+    image: imgHealth,
   },
   {
     title: 'Noodle, Pasta & Cereal Industry',
     description: 'Specialized tastemakers, seasoning sachets, dough improvers, and authentic regional flavor profiles.',
-    image: '/assets/pasta.webp',
+    image: imgPasta,
   },
   {
     title: 'Dairy & Beverage Industry',
     description: 'Stabilizer and emulsifier blends, custom flavors, natural color solutions, and texture enhancers.',
-    image: '/assets/dairy.webp',
+    image: imgDairy,
   },
   {
     title: 'Private Label & Contract Manufacturing',
     description: 'End-to-end shelf-ready formulations, customized packaging, and quality-assured contract production.',
-    image: '/assets/private-label.webp',
+    image: imgPrivateLabel,
   },
   {
     title: 'Bakery, Confectionery & Snack Foods Industry',
     description: 'Innovative snack seasonings, coating systems, shelf-life extenders, and sweet & savory flavor solutions.',
-    image: '/assets/bakery.webp',
+    image: imgBakery,
   },
 ]
 
