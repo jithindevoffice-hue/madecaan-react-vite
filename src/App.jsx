@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import CapabilitiesPage from './CapabilitiesPage'
+import CareersPage from './CareersPage'
 
 import imgFoodProcessing from './assets/industries/food-processing.webp'
 import imgFoodService from './assets/industries/food-service.webp'
@@ -268,6 +269,13 @@ function Header({ currentRoute, onNavigate }) {
           >
             Capabilities
           </a>
+          <a 
+            href="#/careers" 
+            className={currentRoute === 'careers' ? 'active-nav-link' : ''} 
+            onClick={handleNavClick('careers', '#/careers')}
+          >
+            Careers
+          </a>
           <a className="button button-small" href="#contact" onClick={handleNavClick('home', '#contact')}>Contact us</a>
         </nav>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>
@@ -476,7 +484,7 @@ function Footer({ onNavigate }) {
       <div className="container footer-grid">
         <div className="footer-brand"><img src="/assets/madecaan-logo-dark.png" alt="Madecaan"/><p>Innovative ingredient solutions for the global food and beverage industry.</p></div>
         <div><h4>Solutions</h4><a href="#products" onClick={handleNavClick('home', '#products')}>Seasoning systems</a><a href="#products" onClick={handleNavClick('home', '#products')}>Marinade systems</a><a href="#products" onClick={handleNavClick('home', '#products')}>Coating solutions</a><a href="#products" onClick={handleNavClick('home', '#products')}>Preservation systems</a></div>
-        <div><h4>Company</h4><a href="#about" onClick={handleNavClick('home', '#about')}>About us</a><a href="#industries" onClick={handleNavClick('home', '#industries')}>Industries We Serve</a><a href="#/capabilities" onClick={handleNavClick('capabilities', '#/capabilities')}>Capabilities</a><a href="#contact" onClick={handleNavClick('home', '#contact')}>Contact</a></div>
+        <div><h4>Company</h4><a href="#about" onClick={handleNavClick('home', '#about')}>About us</a><a href="#industries" onClick={handleNavClick('home', '#industries')}>Industries We Serve</a><a href="#/capabilities" onClick={handleNavClick('capabilities', '#/capabilities')}>Capabilities</a><a href="#/careers" onClick={handleNavClick('careers', '#/careers')}>Careers</a><a href="#contact" onClick={handleNavClick('home', '#contact')}>Contact</a></div>
         <div><h4>Contact</h4><a href="mailto:sales@madecaan.com">sales@madecaan.com</a><a href="tel:+918891486444">+91 8891 486 444</a><p>Arookutty, Cherthala, Alleppey, Pin: 688535, Kerala, India</p></div>
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} Madecaan Food Ingredients Pvt Ltd.</span><span>Creating Great Taste · Enhancing Quality · Delivering Innovation</span></div>
@@ -487,7 +495,9 @@ function Footer({ onNavigate }) {
 export default function App() {
   const [route, setRoute] = useState(() => {
     const hash = window.location.hash
-    return hash === '#/capabilities' || hash === '#capabilities-page' ? 'capabilities' : 'home'
+    if (hash === '#/capabilities' || hash === '#capabilities-page') return 'capabilities'
+    if (hash === '#/careers' || hash === '#careers-page') return 'careers'
+    return 'home'
   })
 
   useEffect(() => {
@@ -495,6 +505,8 @@ export default function App() {
       const hash = window.location.hash
       if (hash === '#/capabilities' || hash === '#capabilities-page') {
         setRoute('capabilities')
+      } else if (hash === '#/careers' || hash === '#careers-page') {
+        setRoute('careers')
       } else {
         setRoute('home')
       }
@@ -509,8 +521,12 @@ export default function App() {
       window.location.hash = '#/capabilities'
       setRoute('capabilities')
       window.scrollTo(0, 0)
+    } else if (path === 'careers') {
+      window.location.hash = '#/careers'
+      setRoute('careers')
+      window.scrollTo(0, 0)
     } else {
-      if (route === 'capabilities') {
+      if (route === 'capabilities' || route === 'careers') {
         setRoute('home')
         window.location.hash = hashTarget || '#home'
         setTimeout(() => {
@@ -533,6 +549,8 @@ export default function App() {
       <main>
         {route === 'capabilities' ? (
           <CapabilitiesPage />
+        ) : route === 'careers' ? (
+          <CareersPage />
         ) : (
           <>
             <Hero />
