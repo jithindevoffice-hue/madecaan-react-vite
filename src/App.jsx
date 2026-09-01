@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CapabilitiesPage from './CapabilitiesPage'
 import CareersPage from './CareersPage'
+import IndustryDetailPage from './IndustryDetailPage'
 
 import imgFoodProcessing from './assets/industries/food-processing.webp'
 import imgFoodService from './assets/industries/food-service.webp'
@@ -15,60 +16,70 @@ import imgBakery from './assets/industries/bakery.webp'
 
 const industries = [
   {
+    slug: 'food-processing',
     title: 'Food Processing Industry',
     subtitle: 'Custom ingredient formulations & systems',
     description: 'Customized ingredient formulations, seasonings, and technical solutions for large-scale food processors.',
     image: imgFoodProcessing,
   },
   {
+    slug: 'food-service',
     title: 'Food Service Industry (HoReCa & QSR)',
     subtitle: 'Chef-standard flavor systems & sauces',
     description: 'Chef-standard flavor systems, sauces, and culinary seasonings tailored for hotels, restaurants, caterers, and QSRs.',
     image: imgFoodService,
   },
   {
+    slug: 'meat-poultry-seafood',
     title: 'Meat, Poultry & Seafood Processing Industry',
     subtitle: 'High-performance marinades & yield enhancers',
     description: 'High-performance marinades, yield enhancers, preservation systems, and specialized seasoning blends.',
     image: imgMeatSeafood,
   },
   {
+    slug: 'sauces-condiments',
     title: 'Sauces, Condiments & Culinary Industry',
     subtitle: 'Flavorful base seasonings & thickeners',
     description: 'Flavorful base seasonings, thickeners, custom emulsifier systems, and premium natural color solutions.',
     image: imgSauces,
   },
   {
+    slug: 'convenience-foods',
     title: 'Convenience Foods Industry (RTE & RTC)',
     subtitle: 'Shelf-stable taste infusions & pastes',
     description: 'Shelf-stable taste infusions, seasoning pastes, and functional ingredient systems for RTE & RTC meals.',
     image: imgConvenience,
   },
   {
+    slug: 'health-nutrition',
     title: 'Health, Nutrition & Functional Foods',
     subtitle: 'Clean-label & functional ingredients',
     description: 'Functional ingredient solutions, clean-label preservatives, and nutrient-dense taste systems.',
     image: imgHealth,
   },
   {
+    slug: 'noodle-pasta-cereal',
     title: 'Noodle, Pasta & Cereal Industry',
     subtitle: 'Specialized tastemakers & blends',
     description: 'Specialized tastemakers, seasoning sachets, dough improvers, and authentic regional flavor profiles.',
     image: imgPasta,
   },
   {
+    slug: 'dairy-beverage',
     title: 'Dairy & Beverage Industry',
     subtitle: 'Stabilizers, emulsifiers & flavors',
     description: 'Stabilizer and emulsifier blends, custom flavors, natural color solutions, and texture enhancers.',
     image: imgDairy,
   },
   {
+    slug: 'private-label',
     title: 'Private Label & Contract Manufacturing',
     subtitle: 'End-to-end shelf-ready contract mfg',
     description: 'End-to-end shelf-ready formulations, customized packaging, and quality-assured contract production.',
     image: imgPrivateLabel,
   },
   {
+    slug: 'bakery-snack',
     title: 'Bakery, Confectionery & Snack Foods',
     subtitle: 'Snack seasonings & coating systems',
     description: 'Innovative snack seasonings, coating systems, shelf-life extenders, and sweet & savory flavor solutions.',
@@ -216,11 +227,11 @@ function Header({ currentRoute, onNavigate }) {
                 {industries.map((ind) => (
                   <a 
                     key={ind.title} 
-                    href="#industries" 
+                    href={`#/${ind.slug ? 'industry/' + ind.slug : 'industries'}`} 
                     className="dropdown-item" 
                     onClick={(e) => { 
                       setActiveDropdown(null)
-                      handleNavClick('home', '#industries')(e)
+                      handleNavClick(`industry/${ind.slug}`)(e)
                     }}
                   >
                     <img src={ind.image} alt={ind.title} className="dropdown-item-thumb" />
@@ -364,7 +375,7 @@ function About() {
   )
 }
 
-function Industries() {
+function Industries({ onNavigate }) {
   return (
     <section id="industries" className="section section-tint">
       <div className="container">
@@ -374,7 +385,17 @@ function Industries() {
         </div>
         <div className="range-grid">
           {industries.map((item) => (
-            <a href="#contact" className="range-card" key={item.title}>
+            <a 
+              href={`#/${item.slug ? 'industry/' + item.slug : 'industries'}`} 
+              className="range-card" 
+              key={item.title}
+              onClick={(e) => {
+                if (item.slug && onNavigate) {
+                  e.preventDefault()
+                  onNavigate(`industry/${item.slug}`)
+                }
+              }}
+            >
               <img className="range-card-bg" src={item.image} alt={item.title} />
               <div className="range-card-overlay">
                 <h3>{item.title}</h3>
@@ -517,6 +538,7 @@ function Footer({ onNavigate }) {
 export default function App() {
   const [route, setRoute] = useState(() => {
     const hash = window.location.hash
+    if (hash.startsWith('#/industry/')) return hash.replace('#/', '')
     if (hash === '#/capabilities' || hash === '#capabilities-page') return 'capabilities'
     if (hash === '#/careers' || hash === '#careers-page') return 'careers'
     return 'home'
@@ -525,7 +547,9 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash
-      if (hash === '#/capabilities' || hash === '#capabilities-page') {
+      if (hash.startsWith('#/industry/')) {
+        setRoute(hash.replace('#/', ''))
+      } else if (hash === '#/capabilities' || hash === '#capabilities-page') {
         setRoute('capabilities')
       } else if (hash === '#/careers' || hash === '#careers-page') {
         setRoute('careers')
@@ -539,7 +563,11 @@ export default function App() {
   }, [])
 
   const navigateTo = (path, hashTarget) => {
-    if (path === 'capabilities') {
+    if (path.startsWith('industry/')) {
+      window.location.hash = `#/${path}`
+      setRoute(path)
+      window.scrollTo(0, 0)
+    } else if (path === 'capabilities') {
       window.location.hash = '#/capabilities'
       setRoute('capabilities')
       window.scrollTo(0, 0)
@@ -548,7 +576,7 @@ export default function App() {
       setRoute('careers')
       window.scrollTo(0, 0)
     } else {
-      if (route === 'capabilities' || route === 'careers') {
+      if (route !== 'home') {
         setRoute('home')
         window.location.hash = hashTarget || '#home'
         setTimeout(() => {
@@ -569,7 +597,12 @@ export default function App() {
     <>
       <Header currentRoute={route} onNavigate={navigateTo} />
       <main>
-        {route === 'capabilities' ? (
+        {route.startsWith('industry/') ? (
+          <IndustryDetailPage 
+            industrySlug={route.replace('industry/', '')} 
+            onNavigate={navigateTo} 
+          />
+        ) : route === 'capabilities' ? (
           <CapabilitiesPage />
         ) : route === 'careers' ? (
           <CareersPage />
@@ -577,7 +610,7 @@ export default function App() {
           <>
             <Hero />
             <About />
-            <Industries />
+            <Industries onNavigate={navigateTo} />
             <Products />
             <Capabilities onExploreMore={() => navigateTo('capabilities')} />
             <Commitment />
