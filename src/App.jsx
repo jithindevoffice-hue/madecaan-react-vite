@@ -16,51 +16,61 @@ import imgBakery from './assets/industries/bakery.webp'
 const industries = [
   {
     title: 'Food Processing Industry',
+    subtitle: 'Custom ingredient formulations & systems',
     description: 'Customized ingredient formulations, seasonings, and technical solutions for large-scale food processors.',
     image: imgFoodProcessing,
   },
   {
     title: 'Food Service Industry (HoReCa & QSR)',
+    subtitle: 'Chef-standard flavor systems & sauces',
     description: 'Chef-standard flavor systems, sauces, and culinary seasonings tailored for hotels, restaurants, caterers, and QSRs.',
     image: imgFoodService,
   },
   {
     title: 'Meat, Poultry & Seafood Processing Industry',
+    subtitle: 'High-performance marinades & yield enhancers',
     description: 'High-performance marinades, yield enhancers, preservation systems, and specialized seasoning blends.',
     image: imgMeatSeafood,
   },
   {
     title: 'Sauces, Condiments & Culinary Industry',
+    subtitle: 'Flavorful base seasonings & thickeners',
     description: 'Flavorful base seasonings, thickeners, custom emulsifier systems, and premium natural color solutions.',
     image: imgSauces,
   },
   {
-    title: 'Convenience Foods Industry (Ready-to-Eat & Ready-to-Cook)',
+    title: 'Convenience Foods Industry (RTE & RTC)',
+    subtitle: 'Shelf-stable taste infusions & pastes',
     description: 'Shelf-stable taste infusions, seasoning pastes, and functional ingredient systems for RTE & RTC meals.',
     image: imgConvenience,
   },
   {
-    title: 'Health, Nutrition & Functional Foods Industry',
+    title: 'Health, Nutrition & Functional Foods',
+    subtitle: 'Clean-label & functional ingredients',
     description: 'Functional ingredient solutions, clean-label preservatives, and nutrient-dense taste systems.',
     image: imgHealth,
   },
   {
     title: 'Noodle, Pasta & Cereal Industry',
+    subtitle: 'Specialized tastemakers & blends',
     description: 'Specialized tastemakers, seasoning sachets, dough improvers, and authentic regional flavor profiles.',
     image: imgPasta,
   },
   {
     title: 'Dairy & Beverage Industry',
+    subtitle: 'Stabilizers, emulsifiers & flavors',
     description: 'Stabilizer and emulsifier blends, custom flavors, natural color solutions, and texture enhancers.',
     image: imgDairy,
   },
   {
     title: 'Private Label & Contract Manufacturing',
+    subtitle: 'End-to-end shelf-ready contract mfg',
     description: 'End-to-end shelf-ready formulations, customized packaging, and quality-assured contract production.',
     image: imgPrivateLabel,
   },
   {
-    title: 'Bakery, Confectionery & Snack Foods Industry',
+    title: 'Bakery, Confectionery & Snack Foods',
+    subtitle: 'Snack seasonings & coating systems',
     description: 'Innovative snack seasonings, coating systems, shelf-life extenders, and sweet & savory flavor solutions.',
     image: imgBakery,
   },
@@ -215,10 +225,22 @@ function Header({ currentRoute, onNavigate }) {
                   >
                     <img src={ind.image} alt={ind.title} className="dropdown-item-thumb" />
                     <div className="dropdown-item-info">
-                      <strong>{ind.title}</strong>
+                      <span className="dropdown-item-title">{ind.title}</span>
                     </div>
                   </a>
                 ))}
+              </div>
+              <div className="dropdown-minimal-footer">
+                <a 
+                  href="#industries" 
+                  className="dropdown-footer-link"
+                  onClick={(e) => {
+                    setActiveDropdown(null)
+                    handleNavClick('home', '#industries')(e)
+                  }}
+                >
+                  Explore all 10 industries <Icon name="arrow" />
+                </a>
               </div>
             </div>
           </div>
