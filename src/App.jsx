@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import CapabilitiesPage from './CapabilitiesPage'
 import CareersPage from './CareersPage'
 import IndustryDetailPage from './IndustryDetailPage'
+import ProductDetailPage from './ProductDetailPage'
 
 import imgFoodProcessing from './assets/industries/food-processing.webp'
 import imgFoodService from './assets/industries/food-service.webp'
@@ -89,6 +90,7 @@ const industries = [
 
 const portfolio = [
   {
+    slug: 'seasoning-systems',
     title: 'Seasoning Systems',
     tag: 'Taste',
     description: 'Customized dry and liquid seasoning systems for gravy, curry, rice, snacks, noodles, pasta, baked foods and regional flavours.',
@@ -96,6 +98,7 @@ const portfolio = [
     icon: 'spark',
   },
   {
+    slug: 'marinade-systems',
     title: 'Marinade Systems',
     tag: 'Juiciness',
     description: 'Functional marinades created for chicken, meat, seafood and plant-based proteins.',
@@ -103,6 +106,7 @@ const portfolio = [
     icon: 'drop',
   },
   {
+    slug: 'coating-solutions',
     title: 'Coating Solutions',
     tag: 'Texture',
     description: 'Complete pre-dust, batter, breader, crumb and tempura systems for crispy, uniform products.',
@@ -110,6 +114,7 @@ const portfolio = [
     icon: 'layers',
   },
   {
+    slug: 'preservation-systems',
     title: 'Food Preservation Systems',
     tag: 'Shelf life',
     description: 'Food safety and shelf-life solutions for meat, bakery, sauces, mayonnaise, beverages, frozen foods and ready meals.',
@@ -117,6 +122,7 @@ const portfolio = [
     icon: 'shield',
   },
   {
+    slug: 'colour-solutions',
     title: 'Custom Colour Solutions',
     tag: 'Appearance',
     description: 'Food-grade natural and synthetic colour systems for snacks, sauces, bakery, dairy, beverages, confectionery and meat.',
@@ -124,6 +130,7 @@ const portfolio = [
     icon: 'palette',
   },
   {
+    slug: 'stabilizer-emulsifier-systems',
     title: 'Stabilizer & Emulsifier Systems',
     tag: 'Stability',
     description: 'Texture and stability systems for dairy, beverages, sauces, bakery, frozen foods and meat applications.',
@@ -131,6 +138,7 @@ const portfolio = [
     icon: 'orbit',
   },
   {
+    slug: 'spices-spice-blends',
     title: 'Spices & Spice Blends',
     tag: 'Aroma',
     description: 'Premium steam-sterilized, ETO-treated and non-ETO spices with customized blends.',
@@ -276,19 +284,26 @@ function Header({ currentRoute, onNavigate }) {
               Product Portfolio <span className="chevron-icon"><Icon name="chevron" /></span>
             </a>
             
-            <div className="nav-dropdown-menu">
+            <div className="nav-dropdown-menu products-dropdown">
               <div className="dropdown-list">
                 {portfolio.map((item) => (
                   <a 
                     key={item.title} 
-                    href="#products" 
+                    href={`#/${item.slug ? 'product/' + item.slug : 'products'}`} 
                     className="dropdown-item" 
                     onClick={(e) => { 
                       setActiveDropdown(null)
-                      handleNavClick('home', '#products')(e)
+                      handleNavClick(`product/${item.slug}`)(e)
                     }}
                   >
-                    <span>{item.title}</span>
+                    <img 
+                      src={`/assets/prod-${item.slug}.png`} 
+                      alt={item.title} 
+                      className="dropdown-item-thumb" 
+                    />
+                    <div className="dropdown-item-info">
+                      <span className="dropdown-item-title">{item.title}</span>
+                    </div>
                   </a>
                 ))}
               </div>
@@ -409,7 +424,7 @@ function Industries({ onNavigate }) {
   )
 }
 
-function Products() {
+function Products({ onNavigate }) {
   return (
     <section id="products" className="section section-dark">
       <div className="container">
@@ -430,13 +445,22 @@ function Products() {
           </div>
           <div className="portfolio-list">
             {portfolio.map((item) => (
-              <article className="portfolio-card" key={item.title}>
+              <article 
+                className="portfolio-card clickable-card" 
+                key={item.title}
+                onClick={(e) => {
+                  if (item.slug && onNavigate) {
+                    onNavigate(`product/${item.slug}`)
+                  }
+                }}
+              >
                 <div className="icon-box"><Icon name={item.icon} /></div>
                 <div className="portfolio-card-copy">
                   <span className="product-tag">{item.tag}</span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <div className="benefits">{item.benefits.map(benefit => <span key={benefit}>{benefit}</span>)}</div>
+                  <span className="card-explore-link">Explore Solutions &rarr;</span>
                 </div>
               </article>
             ))}
@@ -539,6 +563,7 @@ export default function App() {
   const [route, setRoute] = useState(() => {
     const hash = window.location.hash
     if (hash.startsWith('#/industry/')) return hash.replace('#/', '')
+    if (hash.startsWith('#/product/')) return hash.replace('#/', '')
     if (hash === '#/capabilities' || hash === '#capabilities-page') return 'capabilities'
     if (hash === '#/careers' || hash === '#careers-page') return 'careers'
     return 'home'
@@ -548,6 +573,8 @@ export default function App() {
     const handleHashChange = () => {
       const hash = window.location.hash
       if (hash.startsWith('#/industry/')) {
+        setRoute(hash.replace('#/', ''))
+      } else if (hash.startsWith('#/product/')) {
         setRoute(hash.replace('#/', ''))
       } else if (hash === '#/capabilities' || hash === '#capabilities-page') {
         setRoute('capabilities')
@@ -564,6 +591,10 @@ export default function App() {
 
   const navigateTo = (path, hashTarget) => {
     if (path.startsWith('industry/')) {
+      window.location.hash = `#/${path}`
+      setRoute(path)
+      window.scrollTo(0, 0)
+    } else if (path.startsWith('product/')) {
       window.location.hash = `#/${path}`
       setRoute(path)
       window.scrollTo(0, 0)
@@ -602,6 +633,11 @@ export default function App() {
             industrySlug={route.replace('industry/', '')} 
             onNavigate={navigateTo} 
           />
+        ) : route.startsWith('product/') ? (
+          <ProductDetailPage 
+            productSlug={route.replace('product/', '')} 
+            onNavigate={navigateTo} 
+          />
         ) : route === 'capabilities' ? (
           <CapabilitiesPage />
         ) : route === 'careers' ? (
@@ -611,7 +647,7 @@ export default function App() {
             <Hero />
             <About />
             <Industries onNavigate={navigateTo} />
-            <Products />
+            <Products onNavigate={navigateTo} />
             <Capabilities onExploreMore={() => navigateTo('capabilities')} />
             <Commitment />
             <Contact />
