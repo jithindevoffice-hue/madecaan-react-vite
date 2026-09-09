@@ -348,8 +348,8 @@ function Hero({ onNavigate }) {
             </div>
             
             <h1 className="animate-fade-up-2">
-              Creating great taste.<br />
-              <span>Delivering innovation.</span>
+              Where exceptional taste<br />
+              <span>meets brilliant innovation.</span>
             </h1>
             
             <p className="hero-subtext animate-fade-up-3">
