@@ -98,6 +98,14 @@ const portfolio = [
     icon: 'spark',
   },
   {
+    slug: 'stabilizer-emulsifier-systems',
+    title: 'Stabilizer & Emulsifier Systems',
+    tag: 'Stability',
+    description: 'Texture and stability systems for dairy, beverages, sauces, bakery, frozen foods and meat applications.',
+    benefits: ['Improved mouthfeel', 'Water binding', 'Freeze-thaw stability'],
+    icon: 'orbit',
+  },
+  {
     slug: 'marinade-systems',
     title: 'Marinade Systems',
     tag: 'Juiciness',
@@ -128,14 +136,6 @@ const portfolio = [
     description: 'Food-grade natural and synthetic colour systems for snacks, sauces, bakery, dairy, beverages, confectionery and meat.',
     benefits: ['Consistent colour', 'Processing stability', 'Custom shades'],
     icon: 'palette',
-  },
-  {
-    slug: 'stabilizer-emulsifier-systems',
-    title: 'Stabilizer & Emulsifier Systems',
-    tag: 'Stability',
-    description: 'Texture and stability systems for dairy, beverages, sauces, bakery, frozen foods and meat applications.',
-    benefits: ['Improved mouthfeel', 'Water binding', 'Freeze-thaw stability'],
-    icon: 'orbit',
   },
   {
     slug: 'spices-spice-blends',
@@ -334,28 +334,95 @@ function Header({ currentRoute, onNavigate }) {
   )
 }
 
-function Hero() {
+function Hero({ onNavigate }) {
   return (
     <section id="home" className="hero section-pad">
       <div className="container">
         <div className="hero-card">
           <div className="hero-copy">
-            <p className="eyebrow">Food ingredient innovation</p>
-            <h1>Creating great taste.<br/><span>Delivering innovation.</span></h1>
-            <p>Customized ingredient systems and technical expertise for food manufacturers, meat processors, beverage brands, HoReCa chains and private labels.</p>
-            <div className="hero-actions">
-              <a className="button" href="#products">Explore solutions <Icon name="arrow" /></a>
-              <a className="text-link" href="#about">Discover Madecaan</a>
+            <div className="hero-eyebrow-wrap animate-fade-up-1">
+              <span className="eyebrow-badge">
+                <span className="pulse-live-dot" />
+                Food Ingredient Innovation
+              </span>
             </div>
-            <div className="hero-metrics" aria-label="Key qualities">
-              <div><strong>End-to-end</strong><span>Product support</span></div>
-              <div><strong>Customized</strong><span>Formulations</span></div>
-              <div><strong>Reliable</strong><span>Manufacturing</span></div>
+            
+            <h1 className="animate-fade-up-2">
+              Creating great taste.<br />
+              <span>Delivering innovation.</span>
+            </h1>
+            
+            <p className="hero-subtext animate-fade-up-3">
+              Customized ingredient systems, functional marinades, precision seasonings, and technical R&amp;D expertise for global food manufacturers, QSR chains, and private labels.
+            </p>
+            
+            <div className="hero-actions animate-fade-up-4">
+              <a 
+                className="button button-hero" 
+                href="#products"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault()
+                    onNavigate('home', '#products')
+                  }
+                }}
+              >
+                Explore Portfolio <Icon name="arrow" />
+              </a>
+              <a 
+                className="text-link hero-discover-link" 
+                href="#about"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault()
+                    onNavigate('home', '#about')
+                  }
+                }}
+              >
+                Discover Madecaan &rarr;
+              </a>
+            </div>
+
+            <div className="hero-metrics animate-fade-up-5" aria-label="Key qualities">
+              <div className="metric-chip">
+                <strong>End-to-End</strong>
+                <span>Product R&amp;D Support</span>
+              </div>
+              <div className="metric-chip">
+                <strong>Customized</strong>
+                <span>Tailored Formulations</span>
+              </div>
+              <div className="metric-chip">
+                <strong>MNC Grade</strong>
+                <span>Certified Manufacturing</span>
+              </div>
             </div>
           </div>
-          <div className="hero-visual">
-            <img src="/assets/hero-food.png" alt="A selection of flavour-rich food applications" />
-            <div className="floating-card"><span>Texture</span><span>Smoothness</span><span>Aroma</span><span>Appearance</span></div>
+
+          <div className="hero-visual animate-scale-in">
+            <div className="hero-aura-glow" />
+            <img src="/assets/hero-food.png" alt="A selection of flavour-rich food applications enhanced by Madecaan" className="hero-main-img" />
+            
+            {/* Interactive Floating Glass Pills */}
+            <div className="hero-floating-pills float-anim-1">
+              <span className="pill-item"><span className="dot dot-taste" /> Taste &amp; Flavor</span>
+              <span className="pill-item"><span className="dot dot-texture" /> Crisp Texture</span>
+            </div>
+            <div className="hero-floating-pills float-anim-2">
+              <span className="pill-item"><span className="dot dot-juiciness" /> Juiciness</span>
+              <span className="pill-item"><span className="dot dot-shelf" /> Shelf-Life Tech</span>
+            </div>
+
+            {/* MNC Quality Live Badge */}
+            <div className="hero-live-badge">
+              <div className="badge-icon-box">
+                <Icon name="shield" />
+              </div>
+              <div>
+                <strong>ISO 22000 &amp; FSSAI</strong>
+                <small>Global Compliance Standard</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -644,7 +711,7 @@ export default function App() {
           <CareersPage />
         ) : (
           <>
-            <Hero />
+            <Hero onNavigate={navigateTo} />
             <About />
             <Industries onNavigate={navigateTo} />
             <Products onNavigate={navigateTo} />

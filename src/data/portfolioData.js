@@ -59,6 +59,65 @@ export const portfolioData = [
     ]
   },
   {
+    id: 'stabilizer-emulsifier-systems',
+    slug: 'stabilizer-emulsifier-systems',
+    title: 'Stabilizer & Emulsifier Systems',
+    tagline: 'Rheology Control, Texture Enhancement & Emulsion Stability',
+    eyebrow: 'Rheology & Emulsion Science',
+    heroImage: '/assets/prod-stabilizer-emulsifier-systems.png',
+    tag: 'Stability',
+    stats: [
+      { value: 'Zero', label: 'Phase & Whey Separation' },
+      { value: '180+ Days', label: 'Ambient Emulsion Stability' },
+      { value: 'Optimal', label: 'Mouthfeel & Creaminess' }
+    ],
+    overview: 'Our hydrocolloid, starch, and emulsifier systems provide texture, body, water binding, and phase stability in complex food matrices. Whether preventing syneresis in yogurt, oil separation in mayonnaise, or crystal growth in ice cream, we deliver perfect mouthfeel.',
+    keyProductLines: [
+      {
+        title: 'Emulsion Stabilizers for Mayonnaise & Sauces',
+        description: 'Synergistic hydrocolloid blends for high-oil and low-fat mayonnaise, dressings, and dips.',
+        benefits: [
+          'Prevents oil separation across temperature fluctuations',
+          'Delivers creamy spoonable body without starchiness',
+          'Enables egg-free and vegan mayonnaise recipes'
+        ]
+      },
+      {
+        title: 'Dairy & Plant Milk Suspension Systems',
+        description: 'Carrageenan, gellan, and pectin stabilizer blends for UHT flavored milks, oat milk, and yogurt drinks.',
+        benefits: [
+          'Keeps insoluble cocoa and calcium particles suspended',
+          'Prevents serum separation and ringing in bottles',
+          'Prevents curdling when plant milk is added to hot coffee'
+        ]
+      },
+      {
+        title: 'Freeze-Thaw & Ice Crystal Control',
+        description: 'Specialized stabilizer systems for ice creams, frozen desserts, and frozen sauce entrees.',
+        benefits: [
+          'Prevents coarse ice crystal formation during temperature abuse',
+          'Improves meltdown resistance and creaminess',
+          'Reduces syneresis upon thawing cooked frozen foods'
+        ]
+      },
+      {
+        title: 'Processed Meat Fat & Water Binders',
+        description: 'Functional emulsifiers and hydrocolloids for sausages, burgers, and meat pastes.',
+        benefits: [
+          'Optimizes fat-water binding during cooking',
+          'Improves sausage snap, firmness, and sliceability',
+          'Reduces purge in cooked processed meats'
+        ]
+      }
+    ],
+    qualityAssurance: [
+      'In-house high-shear emulsifier and colloid mill testing facility',
+      'Rotational rheometer viscosity and yield stress profiling',
+      'Zeta-potential emulsion particle size stability verification',
+      'ISO 22000 and HACCP certified manufacturing line'
+    ]
+  },
+  {
     id: 'marinade-systems',
     slug: 'marinade-systems',
     title: 'Marinade Systems',
@@ -292,65 +351,6 @@ export const portfolioData = [
       'Accelerated light stability and UV chamber testing',
       'Heavy metal and micro-impurity free batch certification',
       'FDA, EU, and FSSAI food-grade color compliance'
-    ]
-  },
-  {
-    id: 'stabilizer-emulsifier-systems',
-    slug: 'stabilizer-emulsifier-systems',
-    title: 'Stabilizer & Emulsifier Systems',
-    tagline: 'Rheology Control, Texture Enhancement & Emulsion Stability',
-    eyebrow: 'Rheology & Emulsion Science',
-    heroImage: '/assets/prod-stabilizer-emulsifier-systems.png',
-    tag: 'Stability',
-    stats: [
-      { value: 'Zero', label: 'Phase & Whey Separation' },
-      { value: '180+ Days', label: 'Ambient Emulsion Stability' },
-      { value: 'Optimal', label: 'Mouthfeel & Creaminess' }
-    ],
-    overview: 'Our hydrocolloid, starch, and emulsifier systems provide texture, body, water binding, and phase stability in complex food matrices. Whether preventing syneresis in yogurt, oil separation in mayonnaise, or crystal growth in ice cream, we deliver perfect mouthfeel.',
-    keyProductLines: [
-      {
-        title: 'Emulsion Stabilizers for Mayonnaise & Sauces',
-        description: 'Synergistic hydrocolloid blends for high-oil and low-fat mayonnaise, dressings, and dips.',
-        benefits: [
-          'Prevents oil separation across temperature fluctuations',
-          'Delivers creamy spoonable body without starchiness',
-          'Enables egg-free and vegan mayonnaise recipes'
-        ]
-      },
-      {
-        title: 'Dairy & Plant Milk Suspension Systems',
-        description: 'Carrageenan, gellan, and pectin stabilizer blends for UHT flavored milks, oat milk, and yogurt drinks.',
-        benefits: [
-          'Keeps insoluble cocoa and calcium particles suspended',
-          'Prevents serum separation and ringing in bottles',
-          'Prevents curdling when plant milk is added to hot coffee'
-        ]
-      },
-      {
-        title: 'Freeze-Thaw & Ice Crystal Control',
-        description: 'Specialized stabilizer systems for ice creams, frozen desserts, and frozen sauce entrees.',
-        benefits: [
-          'Prevents coarse ice crystal formation during temperature abuse',
-          'Improves meltdown resistance and creaminess',
-          'Reduces syneresis upon thawing cooked frozen foods'
-        ]
-      },
-      {
-        title: 'Processed Meat Fat & Water Binders',
-        description: 'Functional emulsifiers and hydrocolloids for sausages, burgers, and meat pastes.',
-        benefits: [
-          'Optimizes fat-water binding during cooking',
-          'Improves sausage snap, firmness, and sliceability',
-          'Reduces purge in cooked processed meats'
-        ]
-      }
-    ],
-    qualityAssurance: [
-      'In-house high-shear emulsifier and colloid mill testing facility',
-      'Rotational rheometer viscosity and yield stress profiling',
-      'Zeta-potential emulsion particle size stability verification',
-      'ISO 22000 and HACCP certified manufacturing line'
     ]
   },
   {
