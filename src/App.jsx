@@ -589,11 +589,10 @@ function Contact() {
           <h2>Bring your next ingredient challenge to <span>Madecaan.</span></h2>
           <p>From concept development and customized formulation to pilot trials, scale-up and commercial production.</p>
           <div className="contact-links">
-            <a href="mailto:sales@madecaan.com"><Icon name="mail"/><span><small>Email</small>sales@madecaan.com</span></a>
-            
             <div className="branch-card">
               <span className="branch-title">India (Headquarters)</span>
               <div className="branch-details">
+                <a href="mailto:sales@madecaan.com"><Icon name="mail"/><span><small>Email</small>sales@madecaan.com</span></a>
                 <a href="tel:+918891486444"><Icon name="phone"/><span><small>Phone</small>+91 8891 486 444</span></a>
                 <a href="https://maps.google.com/?q=Arookutty+Cherthala+Alleppey+Kerala+688535" target="_blank" rel="noreferrer"><Icon name="pin"/><span><small>Location</small>Arookutty, Cherthala, Alleppey, Kerala 688535, India</span></a>
               </div>
@@ -602,6 +601,7 @@ function Contact() {
             <div className="branch-card">
               <span className="branch-title">Ghana Branch</span>
               <div className="branch-details">
+                <a href="mailto:saleswa@madecaan.com"><Icon name="mail"/><span><small>Email</small>saleswa@madecaan.com</span></a>
                 <a href="tel:+233553088010"><Icon name="phone"/><span><small>Phone</small>+233 55 30 880 10</span></a>
                 <a href="https://maps.google.com/?q=32+Anyemi+Kpakpa+Street+5th+Crescent+Street+Asylum+Down+Accra+Ghana" target="_blank" rel="noreferrer"><Icon name="pin"/><span><small>Location</small>32 Anyemi Kpakpa Street, 5th Crescent Street, Asylum Down, Accra, Ghana</span></a>
               </div>
@@ -635,14 +635,15 @@ function Footer({ onNavigate }) {
         <div><h4>Company</h4><a href="#about" onClick={handleNavClick('home', '#about')}>About us</a><a href="#industries" onClick={handleNavClick('home', '#industries')}>Industries We Serve</a><a href="#/capabilities" onClick={handleNavClick('capabilities', '#/capabilities')}>Capabilities</a><a href="#/careers" onClick={handleNavClick('careers', '#/careers')}>Careers</a><a href="#contact" onClick={handleNavClick('home', '#contact')}>Contact</a></div>
         <div className="footer-contact-col">
           <h4>Contact & Locations</h4>
-          <a href="mailto:sales@madecaan.com" className="footer-email-link">sales@madecaan.com</a>
           <div className="footer-branch">
             <span className="footer-branch-name">India (Headquarters)</span>
+            <a href="mailto:sales@madecaan.com">sales@madecaan.com</a>
             <a href="tel:+918891486444">+91 8891 486 444</a>
             <p>Arookutty, Cherthala, Alleppey, Pin: 688535, Kerala, India</p>
           </div>
           <div className="footer-branch">
             <span className="footer-branch-name">Ghana Branch</span>
+            <a href="mailto:saleswa@madecaan.com">saleswa@madecaan.com</a>
             <a href="tel:+233553088010">+233 55 30 880 10</a>
             <p>32 Anyemi Kpakpa Street, 5th Crescent Street, Asylum Down, Accra, Ghana</p>
           </div>
